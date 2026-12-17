@@ -229,6 +229,34 @@
       margin-bottom: 14px;
     }
 
+    .ipa-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ipa-display {
+      font-family: 'Lucida Sans Unicode', 'Segoe UI', 'Doulos SIL', 'Charis SIL', sans-serif;
+      font-size: 22px;
+      color: var(--primary);
+    }
+
+    .stress-badge {
+      background: #ffedd5;
+      color: #c2410c;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .stress-badge b { font-size: 15px; }
+
+    body.hide-ipa .ipa-line, body.hide-ipa .vocab-ipa { display: none !important; }
+
     .meaning-display {
       font-size: 24px;
       font-weight: 600;
@@ -498,6 +526,7 @@
 
     .vocab-word { color: #1e3a8a; font-weight: 700; }
     .vocab-pos { color: #0f766e; font-size: 12px; font-style: italic; }
+    .vocab-ipa { color: var(--primary); font-size: 13px; margin-left: 4px; }
     .vocab-meaning { color: #475569; text-align: right; font-size: 13px; }
 
     .toast {
@@ -559,6 +588,10 @@
       <div class="stage" id="stage">
         <div class="unit-label" id="unitLabel">Đang khởi tạo...</div>
         <div class="word-display" id="wordDisplay">...</div>
+        <div class="ipa-line" id="ipaLine">
+          <span class="ipa-display" id="ipaDisplay"></span>
+          <span class="stress-badge" id="stressDisplay"></span>
+        </div>
         <div class="pos-badge" id="posDisplay">...</div>
         <div class="meaning-display" id="meaningDisplay">...</div>
         <div class="status-pill">
@@ -601,6 +634,12 @@
             <span id="hideMeaningLabel">Ẩn nghĩa (Tự kiểm tra)</span>
           </label>
         </div>
+        <div class="setting-item" id="ipaSetting">
+          <label style="cursor:pointer; display:flex; align-items:center; gap:6px; width:100%;">
+            <input type="checkbox" id="showIpaToggle" checked onchange="updateIpaVisibility()">
+            <span>Hiện phiên âm, trọng âm</span>
+          </label>
+        </div>
       </div>
     </div>
 
@@ -641,170 +680,170 @@
   <script>
     const defaultVocab = [
       // UNIT 1
-      {u: "UNIT 1: LEISURE TIME", w: "leisure", p: "n", m: "thời gian rảnh rỗi, sự thư giãn"},
-      {u: "UNIT 1: LEISURE TIME", w: "leisurely", p: "adj", m: "thong thả, không vội vàng"},
-      {u: "UNIT 1: LEISURE TIME", w: "surprise", p: "v/n", m: "làm ngạc nhiên, sự ngạc nhiên, điều bất ngờ"},
-      {u: "UNIT 1: LEISURE TIME", w: "surprising", p: "adj", m: "đáng ngạc nhiên, gây bất ngờ"},
-      {u: "UNIT 1: LEISURE TIME", w: "surprised", p: "adj", m: "ngạc nhiên, bị bất ngờ"},
-      {u: "UNIT 1: LEISURE TIME", w: "surprisingly", p: "adv", m: "một cách đáng ngạc nhiên"},
-      {u: "UNIT 1: LEISURE TIME", w: "act", p: "v", m: "hành động, đóng vai"},
-      {u: "UNIT 1: LEISURE TIME", w: "activity", p: "n", m: "hoạt động"},
-      {u: "UNIT 1: LEISURE TIME", w: "action", p: "n", m: "hành động, hành động cụ thể"},
-      {u: "UNIT 1: LEISURE TIME", w: "activist", p: "n", m: "nhà hoạt động"},
-      {u: "UNIT 1: LEISURE TIME", w: "active", p: "adj", m: "năng động, tích cực"},
-      {u: "UNIT 1: LEISURE TIME", w: "actively", p: "adv", m: "một cách tích cực, năng động"},
-      {u: "UNIT 1: LEISURE TIME", w: "differ", p: "v", m: "khác biệt, khác nhau"},
-      {u: "UNIT 1: LEISURE TIME", w: "difference", p: "n", m: "sự khác biệt"},
-      {u: "UNIT 1: LEISURE TIME", w: "different", p: "adj", m: "khác nhau"},
-      {u: "UNIT 1: LEISURE TIME", w: "differently", p: "adv", m: "một cách khác nhau"},
-      {u: "UNIT 1: LEISURE TIME", w: "improve", p: "v", m: "cải thiện, tiến bộ"},
-      {u: "UNIT 1: LEISURE TIME", w: "improvement", p: "n", m: "sự cải thiện, sự tiến bộ"},
-      {u: "UNIT 1: LEISURE TIME", w: "increase", p: "v", m: "tăng, tăng lên"},
-      {u: "UNIT 1: LEISURE TIME", w: "increasing", p: "adj", m: "đang tăng, ngày càng tăng"},
-      {u: "UNIT 1: LEISURE TIME", w: "increasingly", p: "adv", m: "ngày càng, càng lúc càng"},
-      {u: "UNIT 1: LEISURE TIME", w: "create", p: "v", m: "tạo ra, sáng tạo"},
-      {u: "UNIT 1: LEISURE TIME", w: "creative", p: "adj", m: "sáng tạo"},
-      {u: "UNIT 1: LEISURE TIME", w: "creatively", p: "adv", m: "một cách sáng tạo"},
-      {u: "UNIT 1: LEISURE TIME", w: "creation", p: "n", m: "sự sáng tạo, tác phẩm"},
-      {u: "UNIT 1: LEISURE TIME", w: "creativity", p: "n", m: "tính sáng tạo"},
-      {u: "UNIT 1: LEISURE TIME", w: "relax", p: "v", m: "thư giãn, nghỉ ngơi"},
-      {u: "UNIT 1: LEISURE TIME", w: "relaxed", p: "adj", m: "thư giãn, thoải mái"},
-      {u: "UNIT 1: LEISURE TIME", w: "relaxing", p: "adj", m: "thư giãn, dễ chịu"},
-      {u: "UNIT 1: LEISURE TIME", w: "exhibit", p: "v/n", m: "trưng bày, triển lãm, vật trưng bày"},
-      {u: "UNIT 1: LEISURE TIME", w: "exhibition", p: "n", m: "cuộc triển lãm"},
-      {u: "UNIT 1: LEISURE TIME", w: "strength", p: "n", m: "sức mạnh, điểm mạnh"},
-      {u: "UNIT 1: LEISURE TIME", w: "strong", p: "adj", m: "mạnh, khỏe"},
-      {u: "UNIT 1: LEISURE TIME", w: "strongly", p: "adv", m: "một cách mạnh mẽ"},
-      {u: "UNIT 1: LEISURE TIME", w: "strengthen", p: "v", m: "củng cố, làm mạnh hơn"},
-      {u: "UNIT 1: LEISURE TIME", w: "cruel", p: "adj", m: "tàn nhẫn, độc ác"},
-      {u: "UNIT 1: LEISURE TIME", w: "cruelly", p: "adv", m: "một cách tàn nhẫn"},
-      {u: "UNIT 1: LEISURE TIME", w: "cruelty", p: "n", m: "sự tàn nhẫn, sự độc ác"},
-      {u: "UNIT 1: LEISURE TIME", w: "snowboarding", p: "n", m: "môn trượt ván trên tuyết"},
-      {u: "UNIT 1: LEISURE TIME", w: "snowboard", p: "v/n", m: "trượt ván trên tuyết, ván trượt tuyết"},
-      {u: "UNIT 1: LEISURE TIME", w: "snowboarder", p: "n", m: "người trượt ván trên tuyết"},
+      {u: "UNIT 1: LEISURE TIME", w: "leisure", i: "ˈleʒ.ə", p: "n", m: "thời gian rảnh rỗi, sự thư giãn"},
+      {u: "UNIT 1: LEISURE TIME", w: "leisurely", i: "ˈleʒ.ə.li", p: "adj", m: "thong thả, không vội vàng"},
+      {u: "UNIT 1: LEISURE TIME", w: "surprise", i: "səˈpraɪz", p: "v/n", m: "làm ngạc nhiên, sự ngạc nhiên, điều bất ngờ"},
+      {u: "UNIT 1: LEISURE TIME", w: "surprising", i: "səˈpraɪ.zɪŋ", p: "adj", m: "đáng ngạc nhiên, gây bất ngờ"},
+      {u: "UNIT 1: LEISURE TIME", w: "surprised", i: "səˈpraɪzd", p: "adj", m: "ngạc nhiên, bị bất ngờ"},
+      {u: "UNIT 1: LEISURE TIME", w: "surprisingly", i: "səˈpraɪ.zɪŋ.li", p: "adv", m: "một cách đáng ngạc nhiên"},
+      {u: "UNIT 1: LEISURE TIME", w: "act", i: "ækt", p: "v", m: "hành động, đóng vai"},
+      {u: "UNIT 1: LEISURE TIME", w: "activity", i: "ækˈtɪv.ə.ti", p: "n", m: "hoạt động"},
+      {u: "UNIT 1: LEISURE TIME", w: "action", i: "ˈæk.ʃən", p: "n", m: "hành động, hành động cụ thể"},
+      {u: "UNIT 1: LEISURE TIME", w: "activist", i: "ˈæk.tɪ.vɪst", p: "n", m: "nhà hoạt động"},
+      {u: "UNIT 1: LEISURE TIME", w: "active", i: "ˈæk.tɪv", p: "adj", m: "năng động, tích cực"},
+      {u: "UNIT 1: LEISURE TIME", w: "actively", i: "ˈæk.tɪv.li", p: "adv", m: "một cách tích cực, năng động"},
+      {u: "UNIT 1: LEISURE TIME", w: "differ", i: "ˈdɪf.ə", p: "v", m: "khác biệt, khác nhau"},
+      {u: "UNIT 1: LEISURE TIME", w: "difference", i: "ˈdɪf.ər.əns", p: "n", m: "sự khác biệt"},
+      {u: "UNIT 1: LEISURE TIME", w: "different", i: "ˈdɪf.ər.ənt", p: "adj", m: "khác nhau"},
+      {u: "UNIT 1: LEISURE TIME", w: "differently", i: "ˈdɪf.ər.ənt.li", p: "adv", m: "một cách khác nhau"},
+      {u: "UNIT 1: LEISURE TIME", w: "improve", i: "ɪmˈpruːv", p: "v", m: "cải thiện, tiến bộ"},
+      {u: "UNIT 1: LEISURE TIME", w: "improvement", i: "ɪmˈpruːv.mənt", p: "n", m: "sự cải thiện, sự tiến bộ"},
+      {u: "UNIT 1: LEISURE TIME", w: "increase", i: "ɪnˈkriːs", p: "v", m: "tăng, tăng lên"},
+      {u: "UNIT 1: LEISURE TIME", w: "increasing", i: "ɪnˈkriː.sɪŋ", p: "adj", m: "đang tăng, ngày càng tăng"},
+      {u: "UNIT 1: LEISURE TIME", w: "increasingly", i: "ɪnˈkriː.sɪŋ.li", p: "adv", m: "ngày càng, càng lúc càng"},
+      {u: "UNIT 1: LEISURE TIME", w: "create", i: "kriˈeɪt", p: "v", m: "tạo ra, sáng tạo"},
+      {u: "UNIT 1: LEISURE TIME", w: "creative", i: "kriˈeɪ.tɪv", p: "adj", m: "sáng tạo"},
+      {u: "UNIT 1: LEISURE TIME", w: "creatively", i: "kriˈeɪ.tɪv.li", p: "adv", m: "một cách sáng tạo"},
+      {u: "UNIT 1: LEISURE TIME", w: "creation", i: "kriˈeɪ.ʃən", p: "n", m: "sự sáng tạo, tác phẩm"},
+      {u: "UNIT 1: LEISURE TIME", w: "creativity", i: "ˌkriː.eɪˈtɪv.ə.ti", p: "n", m: "tính sáng tạo"},
+      {u: "UNIT 1: LEISURE TIME", w: "relax", i: "rɪˈlæks", p: "v", m: "thư giãn, nghỉ ngơi"},
+      {u: "UNIT 1: LEISURE TIME", w: "relaxed", i: "rɪˈlækst", p: "adj", m: "thư giãn, thoải mái"},
+      {u: "UNIT 1: LEISURE TIME", w: "relaxing", i: "rɪˈlæk.sɪŋ", p: "adj", m: "thư giãn, dễ chịu"},
+      {u: "UNIT 1: LEISURE TIME", w: "exhibit", i: "ɪɡˈzɪb.ɪt", p: "v/n", m: "trưng bày, triển lãm, vật trưng bày"},
+      {u: "UNIT 1: LEISURE TIME", w: "exhibition", i: "ˌek.sɪˈbɪʃ.ən", p: "n", m: "cuộc triển lãm"},
+      {u: "UNIT 1: LEISURE TIME", w: "strength", i: "streŋθ", p: "n", m: "sức mạnh, điểm mạnh"},
+      {u: "UNIT 1: LEISURE TIME", w: "strong", i: "strɒŋ", p: "adj", m: "mạnh, khỏe"},
+      {u: "UNIT 1: LEISURE TIME", w: "strongly", i: "ˈstrɒŋ.li", p: "adv", m: "một cách mạnh mẽ"},
+      {u: "UNIT 1: LEISURE TIME", w: "strengthen", i: "ˈstreŋ.θən", p: "v", m: "củng cố, làm mạnh hơn"},
+      {u: "UNIT 1: LEISURE TIME", w: "cruel", i: "ˈkruː.əl", p: "adj", m: "tàn nhẫn, độc ác"},
+      {u: "UNIT 1: LEISURE TIME", w: "cruelly", i: "ˈkruː.ə.li", p: "adv", m: "một cách tàn nhẫn"},
+      {u: "UNIT 1: LEISURE TIME", w: "cruelty", i: "ˈkruː.əl.ti", p: "n", m: "sự tàn nhẫn, sự độc ác"},
+      {u: "UNIT 1: LEISURE TIME", w: "snowboarding", i: "ˈsnəʊ.bɔː.dɪŋ", p: "n", m: "môn trượt ván trên tuyết"},
+      {u: "UNIT 1: LEISURE TIME", w: "snowboard", i: "ˈsnəʊ.bɔːd", p: "v/n", m: "trượt ván trên tuyết, ván trượt tuyết"},
+      {u: "UNIT 1: LEISURE TIME", w: "snowboarder", i: "ˈsnəʊ.bɔː.də", p: "n", m: "người trượt ván trên tuyết"},
       // UNIT 2
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "enjoyable", p: "adj", m: "thú vị, dễ chịu, mang lại niềm vui"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "enjoy", p: "v", m: "thưởng thức, tận hưởng"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "enjoyment", p: "n", m: "sự thưởng thức, niềm vui"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "enjoyably", p: "adv", m: "một cách thú vị, dễ chịu"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "cultivate", p: "v", m: "canh tác, trồng trọt, nuôi dưỡng thói quen"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "cultivation", p: "n", m: "sự canh tác, sự trồng trọt"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "harvest", p: "v", m: "thu hoạch"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "harvesting", p: "n", m: "việc thu hoạch"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "harvester", p: "n", m: "máy gặt, người thu hoạch"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "load", p: "v", m: "chất hàng, tải"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "unload", p: "v", m: "dỡ hàng, hạ tải"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "loaded", p: "adj", m: "đã chất hàng, đầy tải"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "upload", p: "v", m: "tải lên máy tính, mạng"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "download", p: "v", m: "tải xuống"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "dry", p: "v/adj", m: "làm khô, khô"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "dried", p: "adj", m: "đã được làm khô, khô"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "hospitable", p: "adj", m: "hiếu khách, mến khách"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "hospitably", p: "adv", m: "một cách hiếu khách"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "hospitality", p: "n", m: "lòng hiếu khách"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "surround", p: "v", m: "bao quanh, vây quanh"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "surrounded", p: "adj", m: "bị bao quanh"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "surrounding", p: "n", m: "môi trường xung quanh, vùng phụ cận"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "picture", p: "n", m: "bức tranh, hình ảnh"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "picturesque", p: "adj", m: "đẹp như tranh, thơ mộng"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "generous", p: "adj", m: "hào phóng, rộng rãi"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "generously", p: "adv", m: "một cách hào phóng"},
-      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "generosity", p: "n", m: "lòng hào phóng"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "enjoyable", i: "ɪnˈdʒɔɪ.ə.bəl", p: "adj", m: "thú vị, dễ chịu, mang lại niềm vui"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "enjoy", i: "ɪnˈdʒɔɪ", p: "v", m: "thưởng thức, tận hưởng"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "enjoyment", i: "ɪnˈdʒɔɪ.mənt", p: "n", m: "sự thưởng thức, niềm vui"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "enjoyably", i: "ɪnˈdʒɔɪ.ə.bli", p: "adv", m: "một cách thú vị, dễ chịu"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "cultivate", i: "ˈkʌl.tɪ.veɪt", p: "v", m: "canh tác, trồng trọt, nuôi dưỡng thói quen"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "cultivation", i: "ˌkʌl.tɪˈveɪ.ʃən", p: "n", m: "sự canh tác, sự trồng trọt"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "harvest", i: "ˈhɑː.vɪst", p: "v", m: "thu hoạch"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "harvesting", i: "ˈhɑː.vɪ.stɪŋ", p: "n", m: "việc thu hoạch"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "harvester", i: "ˈhɑː.vɪ.stə", p: "n", m: "máy gặt, người thu hoạch"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "load", i: "ləʊd", p: "v", m: "chất hàng, tải"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "unload", i: "ʌnˈləʊd", p: "v", m: "dỡ hàng, hạ tải"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "loaded", i: "ˈləʊ.dɪd", p: "adj", m: "đã chất hàng, đầy tải"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "upload", i: "ˌʌpˈləʊd", p: "v", m: "tải lên máy tính, mạng"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "download", i: "ˌdaʊnˈləʊd", p: "v", m: "tải xuống"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "dry", i: "draɪ", p: "v/adj", m: "làm khô, khô"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "dried", i: "draɪd", p: "adj", m: "đã được làm khô, khô"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "hospitable", i: "hɒˈspɪt.ə.bəl", p: "adj", m: "hiếu khách, mến khách"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "hospitably", i: "hɒˈspɪt.ə.bli", p: "adv", m: "một cách hiếu khách"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "hospitality", i: "ˌhɒs.pɪˈtæl.ə.ti", p: "n", m: "lòng hiếu khách"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "surround", i: "səˈraʊnd", p: "v", m: "bao quanh, vây quanh"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "surrounded", i: "səˈraʊn.dɪd", p: "adj", m: "bị bao quanh"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "surrounding", i: "səˈraʊn.dɪŋ", p: "n", m: "môi trường xung quanh, vùng phụ cận"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "picture", i: "ˈpɪk.tʃə", p: "n", m: "bức tranh, hình ảnh"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "picturesque", i: "ˌpɪk.tʃərˈesk", p: "adj", m: "đẹp như tranh, thơ mộng"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "generous", i: "ˈdʒen.ər.əs", p: "adj", m: "hào phóng, rộng rãi"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "generously", i: "ˈdʒen.ər.əs.li", p: "adv", m: "một cách hào phóng"},
+      {u: "UNIT 2: LIFE IN THE COUNTRYSIDE", w: "generosity", i: "ˌdʒen.əˈrɒs.ə.ti", p: "n", m: "lòng hào phóng"},
       // UNIT 3
-      {u: "UNIT 3: TEENAGERS", w: "decide", p: "v", m: "quyết định"},
-      {u: "UNIT 3: TEENAGERS", w: "decided", p: "adj", m: "đã quyết định, rõ ràng"},
-      {u: "UNIT 3: TEENAGERS", w: "decision", p: "n", m: "quyết định"},
-      {u: "UNIT 3: TEENAGERS", w: "bully", p: "v", m: "bắt nạt"},
-      {u: "UNIT 3: TEENAGERS", w: "bullying", p: "n", m: "sự bắt nạt"},
-      {u: "UNIT 3: TEENAGERS", w: "stress", p: "n/v", m: "căng thẳng, gây căng thẳng"},
-      {u: "UNIT 3: TEENAGERS", w: "stressed", p: "adj", m: "bị căng thẳng"},
-      {u: "UNIT 3: TEENAGERS", w: "stressful", p: "adj", m: "gây căng thẳng"},
-      {u: "UNIT 3: TEENAGERS", w: "press", p: "v", m: "ép, nhấn, thúc ép"},
-      {u: "UNIT 3: TEENAGERS", w: "pressure", p: "n", m: "áp lực"},
-      {u: "UNIT 3: TEENAGERS", w: "discuss", p: "v", m: "thảo luận"},
-      {u: "UNIT 3: TEENAGERS", w: "discussion", p: "n", m: "cuộc thảo luận"},
-      {u: "UNIT 3: TEENAGERS", w: "provide", p: "v", m: "cung cấp"},
-      {u: "UNIT 3: TEENAGERS", w: "provision", p: "n", m: "sự cung cấp, điều khoản"},
-      {u: "UNIT 3: TEENAGERS", w: "compete", p: "v", m: "cạnh tranh, thi đấu"},
-      {u: "UNIT 3: TEENAGERS", w: "competition", p: "n", m: "cuộc thi, sự cạnh tranh"},
-      {u: "UNIT 3: TEENAGERS", w: "competitive", p: "adj", m: "cạnh tranh, mang tính cạnh tranh"},
-      {u: "UNIT 3: TEENAGERS", w: "competitively", p: "adv", m: "một cách cạnh tranh"},
-      {u: "UNIT 3: TEENAGERS", w: "competitor", p: "n", m: "đối thủ cạnh tranh, thí sinh"},
-      {u: "UNIT 3: TEENAGERS", w: "vary", p: "v", m: "thay đổi, đa dạng"},
-      {u: "UNIT 3: TEENAGERS", w: "variety", p: "n", m: "sự đa dạng, nhiều loại"},
-      {u: "UNIT 3: TEENAGERS", w: "various", p: "adj", m: "đa dạng, nhiều thứ khác nhau"},
-      {u: "UNIT 3: TEENAGERS", w: "variously", p: "adv", m: "một cách đa dạng"},
-      {u: "UNIT 3: TEENAGERS", w: "suit", p: "v", m: "phù hợp, thích hợp"},
-      {u: "UNIT 3: TEENAGERS", w: "suited", p: "adj", m: "phù hợp"},
-      {u: "UNIT 3: TEENAGERS", w: "suitable", p: "adj", m: "thích hợp, phù hợp"},
-      {u: "UNIT 3: TEENAGERS", w: "unsuitable", p: "adj", m: "không phù hợp"},
-      {u: "UNIT 3: TEENAGERS", w: "suitably", p: "adv", m: "một cách phù hợp"},
-      {u: "UNIT 3: TEENAGERS", w: "concentrate", p: "v", m: "tập trung"},
-      {u: "UNIT 3: TEENAGERS", w: "concentration", p: "n", m: "sự tập trung"},
-      {u: "UNIT 3: TEENAGERS", w: "connect", p: "v", m: "kết nối"},
-      {u: "UNIT 3: TEENAGERS", w: "connection", p: "n", m: "sự kết nối"},
-      {u: "UNIT 3: TEENAGERS", w: "connected", p: "adj", m: "được kết nối"},
-      {u: "UNIT 3: TEENAGERS", w: "disconnected", p: "adj", m: "bị ngắt kết nối"},
-      {u: "UNIT 3: TEENAGERS", w: "expect", p: "v", m: "mong đợi, kỳ vọng"},
-      {u: "UNIT 3: TEENAGERS", w: "expectation", p: "n", m: "sự mong đợi, kỳ vọng"},
-      {u: "UNIT 3: TEENAGERS", w: "mature", p: "adj/v", m: "trưởng thành, làm trưởng thành"},
-      {u: "UNIT 3: TEENAGERS", w: "maturity", p: "n", m: "sự trưởng thành"},
+      {u: "UNIT 3: TEENAGERS", w: "decide", i: "dɪˈsaɪd", p: "v", m: "quyết định"},
+      {u: "UNIT 3: TEENAGERS", w: "decided", i: "dɪˈsaɪ.dɪd", p: "adj", m: "đã quyết định, rõ ràng"},
+      {u: "UNIT 3: TEENAGERS", w: "decision", i: "dɪˈsɪʒ.ən", p: "n", m: "quyết định"},
+      {u: "UNIT 3: TEENAGERS", w: "bully", i: "ˈbʊl.i", p: "v", m: "bắt nạt"},
+      {u: "UNIT 3: TEENAGERS", w: "bullying", i: "ˈbʊl.i.ɪŋ", p: "n", m: "sự bắt nạt"},
+      {u: "UNIT 3: TEENAGERS", w: "stress", i: "stres", p: "n/v", m: "căng thẳng, gây căng thẳng"},
+      {u: "UNIT 3: TEENAGERS", w: "stressed", i: "strest", p: "adj", m: "bị căng thẳng"},
+      {u: "UNIT 3: TEENAGERS", w: "stressful", i: "ˈstres.fəl", p: "adj", m: "gây căng thẳng"},
+      {u: "UNIT 3: TEENAGERS", w: "press", i: "pres", p: "v", m: "ép, nhấn, thúc ép"},
+      {u: "UNIT 3: TEENAGERS", w: "pressure", i: "ˈpreʃ.ə", p: "n", m: "áp lực"},
+      {u: "UNIT 3: TEENAGERS", w: "discuss", i: "dɪˈskʌs", p: "v", m: "thảo luận"},
+      {u: "UNIT 3: TEENAGERS", w: "discussion", i: "dɪˈskʌʃ.ən", p: "n", m: "cuộc thảo luận"},
+      {u: "UNIT 3: TEENAGERS", w: "provide", i: "prəˈvaɪd", p: "v", m: "cung cấp"},
+      {u: "UNIT 3: TEENAGERS", w: "provision", i: "prəˈvɪʒ.ən", p: "n", m: "sự cung cấp, điều khoản"},
+      {u: "UNIT 3: TEENAGERS", w: "compete", i: "kəmˈpiːt", p: "v", m: "cạnh tranh, thi đấu"},
+      {u: "UNIT 3: TEENAGERS", w: "competition", i: "ˌkɒm.pəˈtɪʃ.ən", p: "n", m: "cuộc thi, sự cạnh tranh"},
+      {u: "UNIT 3: TEENAGERS", w: "competitive", i: "kəmˈpet.ə.tɪv", p: "adj", m: "cạnh tranh, mang tính cạnh tranh"},
+      {u: "UNIT 3: TEENAGERS", w: "competitively", i: "kəmˈpet.ə.tɪv.li", p: "adv", m: "một cách cạnh tranh"},
+      {u: "UNIT 3: TEENAGERS", w: "competitor", i: "kəmˈpet.ɪ.tə", p: "n", m: "đối thủ cạnh tranh, thí sinh"},
+      {u: "UNIT 3: TEENAGERS", w: "vary", i: "ˈveə.ri", p: "v", m: "thay đổi, đa dạng"},
+      {u: "UNIT 3: TEENAGERS", w: "variety", i: "vəˈraɪ.ə.ti", p: "n", m: "sự đa dạng, nhiều loại"},
+      {u: "UNIT 3: TEENAGERS", w: "various", i: "ˈveə.ri.əs", p: "adj", m: "đa dạng, nhiều thứ khác nhau"},
+      {u: "UNIT 3: TEENAGERS", w: "variously", i: "ˈveə.ri.əs.li", p: "adv", m: "một cách đa dạng"},
+      {u: "UNIT 3: TEENAGERS", w: "suit", i: "suːt", p: "v", m: "phù hợp, thích hợp"},
+      {u: "UNIT 3: TEENAGERS", w: "suited", i: "ˈsuː.tɪd", p: "adj", m: "phù hợp"},
+      {u: "UNIT 3: TEENAGERS", w: "suitable", i: "ˈsuː.tə.bəl", p: "adj", m: "thích hợp, phù hợp"},
+      {u: "UNIT 3: TEENAGERS", w: "unsuitable", i: "ʌnˈsuː.tə.bəl", p: "adj", m: "không phù hợp"},
+      {u: "UNIT 3: TEENAGERS", w: "suitably", i: "ˈsuː.tə.bli", p: "adv", m: "một cách phù hợp"},
+      {u: "UNIT 3: TEENAGERS", w: "concentrate", i: "ˈkɒn.sən.treɪt", p: "v", m: "tập trung"},
+      {u: "UNIT 3: TEENAGERS", w: "concentration", i: "ˌkɒn.sənˈtreɪ.ʃən", p: "n", m: "sự tập trung"},
+      {u: "UNIT 3: TEENAGERS", w: "connect", i: "kəˈnekt", p: "v", m: "kết nối"},
+      {u: "UNIT 3: TEENAGERS", w: "connection", i: "kəˈnek.ʃən", p: "n", m: "sự kết nối"},
+      {u: "UNIT 3: TEENAGERS", w: "connected", i: "kəˈnek.tɪd", p: "adj", m: "được kết nối"},
+      {u: "UNIT 3: TEENAGERS", w: "disconnected", i: "ˌdɪs.kəˈnek.tɪd", p: "adj", m: "bị ngắt kết nối"},
+      {u: "UNIT 3: TEENAGERS", w: "expect", i: "ɪkˈspekt", p: "v", m: "mong đợi, kỳ vọng"},
+      {u: "UNIT 3: TEENAGERS", w: "expectation", i: "ˌek.spekˈteɪ.ʃən", p: "n", m: "sự mong đợi, kỳ vọng"},
+      {u: "UNIT 3: TEENAGERS", w: "mature", i: "məˈtʃʊə", p: "adj/v", m: "trưởng thành, làm trưởng thành"},
+      {u: "UNIT 3: TEENAGERS", w: "maturity", i: "məˈtʃʊə.rə.ti", p: "n", m: "sự trưởng thành"},
       // UNIT 4
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "community", p: "n", m: "cộng đồng"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "communal", p: "adj", m: "thuộc về cộng đồng, chung"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "peace", p: "n", m: "hòa bình"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "peaceful", p: "adj", m: "hòa bình, yên bình"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "peacefully", p: "adv", m: "một cách hòa bình"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "inform", p: "v", m: "thông báo, cung cấp thông tin"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "informative", p: "adj", m: "cung cấp nhiều thông tin, bổ ích"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "informatively", p: "adv", m: "một cách bổ ích, giàu thông tin"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "information", p: "n", m: "thông tin"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "complicate", p: "v", m: "làm phức tạp"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "complicated", p: "adj", m: "phức tạp"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "complication", p: "n", m: "sự phức tạp, biến chứng"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "minority", p: "n", m: "thiểu số"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "minor", p: "adj", m: "nhỏ, thứ yếu, vị thành niên"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "curious", p: "adj", m: "tò mò"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "curiously", p: "adv", m: "một cách tò mò"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "curiosity", p: "n", m: "sự tò mò"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "wood", p: "n", m: "gỗ"},
-      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "wooden", p: "adj", m: "bằng gỗ"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "community", i: "kəˈmjuː.nə.ti", p: "n", m: "cộng đồng"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "communal", i: "kəˈmjuː.nəl", p: "adj", m: "thuộc về cộng đồng, chung"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "peace", i: "piːs", p: "n", m: "hòa bình"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "peaceful", i: "ˈpiːs.fəl", p: "adj", m: "hòa bình, yên bình"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "peacefully", i: "ˈpiːs.fəl.i", p: "adv", m: "một cách hòa bình"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "inform", i: "ɪnˈfɔːm", p: "v", m: "thông báo, cung cấp thông tin"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "informative", i: "ɪnˈfɔː.mə.tɪv", p: "adj", m: "cung cấp nhiều thông tin, bổ ích"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "informatively", i: "ɪnˈfɔː.mə.tɪv.li", p: "adv", m: "một cách bổ ích, giàu thông tin"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "information", i: "ˌɪn.fəˈmeɪ.ʃən", p: "n", m: "thông tin"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "complicate", i: "ˈkɒm.plɪ.keɪt", p: "v", m: "làm phức tạp"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "complicated", i: "ˈkɒm.plɪ.keɪ.tɪd", p: "adj", m: "phức tạp"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "complication", i: "ˌkɒm.plɪˈkeɪ.ʃən", p: "n", m: "sự phức tạp, biến chứng"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "minority", i: "maɪˈnɒr.ə.ti", p: "n", m: "thiểu số"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "minor", i: "ˈmaɪ.nə", p: "adj", m: "nhỏ, thứ yếu, vị thành niên"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "curious", i: "ˈkjʊə.ri.əs", p: "adj", m: "tò mò"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "curiously", i: "ˈkjʊə.ri.əs.li", p: "adv", m: "một cách tò mò"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "curiosity", i: "ˌkjʊə.riˈɒs.ə.ti", p: "n", m: "sự tò mò"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "wood", i: "wʊd", p: "n", m: "gỗ"},
+      {u: "UNIT 4: ETHNIC GROUPS OF VIETNAM", w: "wooden", i: "ˈwʊd.ən", p: "adj", m: "bằng gỗ"},
       // UNIT 5
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "tradition", p: "n", m: "truyền thống"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "traditional", p: "adj", m: "truyền thống"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "traditionally", p: "adv", m: "theo truyền thống"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "village", p: "n", m: "làng"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "villager", p: "n", m: "người dân làng"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "decorate", p: "v", m: "trang trí"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "decorative", p: "adj", m: "mang tính trang trí"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "decoration", p: "n", m: "sự trang trí, đồ trang trí"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "decorator", p: "n", m: "người trang trí"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acrobatics", p: "n", m: "môn nhào lộn, ảo thuật thể dục"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acrobat", p: "n", m: "diễn viên nhào lộn"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acrobatic", p: "adj", m: "thuộc về nhào lộn"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acrobatically", p: "adv", m: "một cách nhào lộn"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "accept", p: "v", m: "chấp nhận"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acceptable", p: "adj", m: "có thể chấp nhận được"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acceptably", p: "adv", m: "một cách có thể chấp nhận"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acceptance", p: "n", m: "sự chấp nhận"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acceptability", p: "n", m: "tính có thể chấp nhận được"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "admire", p: "v", m: "ngưỡng mộ, khâm phục"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "admirable", p: "adj", m: "đáng ngưỡng mộ"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "admirably", p: "adv", m: "một cách đáng ngưỡng mộ"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "admiration", p: "n", m: "sự ngưỡng mộ"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "admirer", p: "n", m: "người ngưỡng mộ"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "coast", p: "n", m: "bờ biển"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "coastal", p: "adj", m: "thuộc về bờ biển, ven biển"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "contest", p: "n/v", m: "cuộc thi, thi đấu, tranh giành"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "contestant", p: "n", m: "thí sinh"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "oblige", p: "v", m: "bắt buộc, làm ơn"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "obligation", p: "n", m: "nghĩa vụ, bổn phận"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "obligatory", p: "adj", m: "bắt buộc"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "social", p: "adj", m: "xã hội, thích giao tiếp"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "society", p: "n", m: "xã hội"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "sociable", p: "adj", m: "hòa đồng, thích giao tiếp"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "sociability", p: "n", m: "tính hòa đồng"},
-      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "sociably", p: "adv", m: "một cách hòa đồng"}
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "tradition", i: "trəˈdɪʃ.ən", p: "n", m: "truyền thống"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "traditional", i: "trəˈdɪʃ.ən.əl", p: "adj", m: "truyền thống"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "traditionally", i: "trəˈdɪʃ.ən.əl.i", p: "adv", m: "theo truyền thống"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "village", i: "ˈvɪl.ɪdʒ", p: "n", m: "làng"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "villager", i: "ˈvɪl.ɪ.dʒə", p: "n", m: "người dân làng"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "decorate", i: "ˈdek.ə.reɪt", p: "v", m: "trang trí"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "decorative", i: "ˈdek.ər.ə.tɪv", p: "adj", m: "mang tính trang trí"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "decoration", i: "ˌdek.əˈreɪ.ʃən", p: "n", m: "sự trang trí, đồ trang trí"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "decorator", i: "ˈdek.ə.reɪ.tə", p: "n", m: "người trang trí"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acrobatics", i: "ˌæk.rəˈbæt.ɪks", p: "n", m: "môn nhào lộn, ảo thuật thể dục"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acrobat", i: "ˈæk.rə.bæt", p: "n", m: "diễn viên nhào lộn"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acrobatic", i: "ˌæk.rəˈbæt.ɪk", p: "adj", m: "thuộc về nhào lộn"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acrobatically", i: "ˌæk.rəˈbæt.ɪ.kəl.i", p: "adv", m: "một cách nhào lộn"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "accept", i: "əkˈsept", p: "v", m: "chấp nhận"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acceptable", i: "əkˈsep.tə.bəl", p: "adj", m: "có thể chấp nhận được"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acceptably", i: "əkˈsep.tə.bli", p: "adv", m: "một cách có thể chấp nhận"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acceptance", i: "əkˈsep.təns", p: "n", m: "sự chấp nhận"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "acceptability", i: "əkˌsep.təˈbɪl.ə.ti", p: "n", m: "tính có thể chấp nhận được"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "admire", i: "ədˈmaɪə", p: "v", m: "ngưỡng mộ, khâm phục"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "admirable", i: "ˈæd.mər.ə.bəl", p: "adj", m: "đáng ngưỡng mộ"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "admirably", i: "ˈæd.mər.ə.bli", p: "adv", m: "một cách đáng ngưỡng mộ"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "admiration", i: "ˌæd.məˈreɪ.ʃən", p: "n", m: "sự ngưỡng mộ"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "admirer", i: "ədˈmaɪə.rə", p: "n", m: "người ngưỡng mộ"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "coast", i: "kəʊst", p: "n", m: "bờ biển"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "coastal", i: "ˈkəʊ.stəl", p: "adj", m: "thuộc về bờ biển, ven biển"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "contest", i: "ˈkɒn.test", p: "n/v", m: "cuộc thi, thi đấu, tranh giành"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "contestant", i: "kənˈtes.tənt", p: "n", m: "thí sinh"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "oblige", i: "əˈblaɪdʒ", p: "v", m: "bắt buộc, làm ơn"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "obligation", i: "ˌɒb.lɪˈɡeɪ.ʃən", p: "n", m: "nghĩa vụ, bổn phận"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "obligatory", i: "əˈblɪɡ.ə.tər.i", p: "adj", m: "bắt buộc"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "social", i: "ˈsəʊ.ʃəl", p: "adj", m: "xã hội, thích giao tiếp"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "society", i: "səˈsaɪ.ə.ti", p: "n", m: "xã hội"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "sociable", i: "ˈsəʊ.ʃə.bəl", p: "adj", m: "hòa đồng, thích giao tiếp"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "sociability", i: "ˌsəʊ.ʃəˈbɪl.ə.ti", p: "n", m: "tính hòa đồng"},
+      {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "sociably", i: "ˈsəʊ.ʃə.bli", p: "adv", m: "một cách hòa đồng"}
     ];
 
     /* ================================================================
@@ -820,11 +859,11 @@
         subtitle: 'Tự động đọc Anh – Việt • Hết danh sách tự lặp lại • Hỗ trợ nhập file mới',
         frontLang: 'en-US', backLang: 'vi-VN',
         repeatLabel: 'Đọc EN', noun: 'từ',
-        importHint: 'Mỗi dòng một từ: <code>word (n): nghĩa</code>, <code>word, n, nghĩa</code> hoặc bảng 2–3 cột (Từ | Loại từ | Nghĩa). Có thể kèm dòng tiêu đề <code>UNIT ...</code>.',
+        importHint: 'Mỗi dòng một từ: <code>word (n): nghĩa</code>, <code>word, n, nghĩa</code> hoặc bảng 2–3 cột (Từ | Loại từ | Nghĩa). Có thể kèm dòng tiêu đề <code>UNIT ...</code> và phiên âm: <code>word /ˈwɜːd/ (n): nghĩa</code>.',
         resetLabel: 'Về Unit 1–5 mặc định',
         deck: defaultVocab,
         template: [
-          'UNIT 1: FAMILY', 'family (n): gia đình', 'happy (adj): vui vẻ, hạnh phúc', 'support (v): ủng hộ, hỗ trợ', '',
+          'UNIT 1: FAMILY', 'family /ˈfæm.əl.i/ (n): gia đình', 'happy (adj): vui vẻ, hạnh phúc', 'support (v): ủng hộ, hỗ trợ', '',
           'UNIT 2: SCHOOL', 'classroom (n): phòng học', 'homework (n): bài tập về nhà'
         ]
       },
@@ -931,6 +970,7 @@
       document.getElementById('importHint').innerHTML = subject.importHint;
       document.getElementById('btnReset').innerText = '↺ ' + subject.resetLabel;
       document.getElementById('hideMeaningLabel').innerText = subject.id === 'english' ? 'Ẩn nghĩa (Tự kiểm tra)' : 'Ẩn đáp án (Tự kiểm tra)';
+      document.getElementById('ipaSetting').style.display = subject.id === 'english' ? '' : 'none';
       buildSubjectBar();
     }
 
@@ -991,6 +1031,7 @@
         row.innerHTML = `
           <div class="vocab-item-left">
             <span class="vocab-word">${item.w}</span>
+            ${item.i ? `<span class="vocab-ipa">/${item.i}/</span>` : ''}
             ${item.p ? `<span class="vocab-pos">(${item.p})</span>` : ''}
           </div>
           <div class="vocab-meaning">${item.m}</div>
@@ -1012,6 +1053,19 @@
       document.getElementById('meaningDisplay').classList.toggle('hidden', hide);
     }
 
+    /* Phiên âm ghi theo kiểu từ điển Cambridge: dấu chấm tách âm tiết,
+       ˈ đứng trước âm tiết mang trọng âm chính, ˌ trước trọng âm phụ.
+       Từ đó đếm số âm tiết và vị trí trọng âm. */
+    function stressInfo(ipa) {
+      const syl = ipa.replace(/([ˈˌ])/g, '.$1').split('.').filter(Boolean);
+      const idx = syl.findIndex(x => x.startsWith('ˈ'));
+      return { total: syl.length, pos: idx >= 0 ? idx + 1 : 1 };
+    }
+
+    function updateIpaVisibility() {
+      document.body.classList.toggle('hide-ipa', !document.getElementById('showIpaToggle').checked);
+    }
+
     function updateCardUI() {
       if (playlist.length === 0) return;
       const item = playlist[index];
@@ -1023,6 +1077,17 @@
         posEl.innerText = item.p;
       } else {
         posEl.style.display = 'none';
+      }
+      const ipaLine = document.getElementById('ipaLine');
+      if (item.i) {
+        ipaLine.style.display = '';
+        document.getElementById('ipaDisplay').innerText = `/${item.i}/`;
+        const { total, pos } = stressInfo(item.i);
+        document.getElementById('stressDisplay').innerHTML = total <= 1
+          ? '1 âm tiết'
+          : `Trọng âm: âm tiết <b>${pos}</b> / ${total}`;
+      } else {
+        ipaLine.style.display = 'none';
       }
       document.getElementById('meaningDisplay').innerText = item.m;
       updateMeaningVisibility();
@@ -1171,8 +1236,17 @@
 
       for (let raw of lines) {
         // Bỏ số thứ tự / gạch đầu dòng: "1. ", "2) ", "- ", "• "
-        const line = raw.trim().replace(/^(\d+[.)]|[-•*–])\s+/, '');
+        let line = raw.trim().replace(/^(\d+[.)]|[-•*–])\s+/, '');
         if (!line) continue;
+
+        // Phiên âm tuỳ chọn dạng /ˈwɜːd/ (có thể nằm trong một ô riêng của bảng)
+        let ipa = '';
+        const ipaMatch = line.match(/\/([^\/\t]*[ˈˌəɪʊæɒʌɔɑɜθðʃʒŋː][^\/\t]*)\//);
+        if (ipaMatch) {
+          ipa = ipaMatch[1].trim();
+          line = line.replace(ipaMatch[0], ' ').replace(/\t\s*\t/, '\t').replace(/ {2,}/g, ' ').trim();
+        }
+        const add = (item) => result.push(ipa ? { ...item, i: ipa } : item);
 
         // Detect Unit heading
         if (/^(UNIT|LESSON|BÀI|CHỦ ĐỀ|CHƯƠNG|CHAPTER|PHẦN)\s+\d+/i.test(line) && !line.includes(': ') && !line.includes('\t')) {
@@ -1187,7 +1261,7 @@
         // Format 1: word (pos): meaning
         let m1 = line.match(/^([^:(]+?)\s*\(([^)]+)\)\s*[:\-]\s*(.+)$/);
         if (m1) {
-          result.push({ u: currentHeader, w: m1[1].trim(), p: m1[2].trim(), m: m1[3].trim() });
+          add({ u: currentHeader, w: m1[1].trim(), p: m1[2].trim(), m: m1[3].trim() });
           continue;
         }
 
@@ -1209,10 +1283,10 @@
           const wp = parts[0].match(/^(.+?)\s*\(([a-z\/.]+)\)$/i);
           if (wp && parts.length === 2) parts.splice(0, 1, wp[1], wp[2]);
           if (parts.length >= 3 && !/^(word|từ|từ vựng)$/i.test(parts[0])) {
-            result.push({ u: currentHeader, w: parts[0], p: parts[1], m: delim === ',' ? parts.slice(2).join(', ') : parts[2] });
+            add({ u: currentHeader, w: parts[0], p: parts[1], m: delim === ',' ? parts.slice(2).join(', ') : parts[2] });
             continue;
           } else if (parts.length === 2 && !/^(word|từ|từ vựng)$/i.test(parts[0])) {
-            result.push({ u: currentHeader, w: parts[0], p: '', m: parts[1] });
+            add({ u: currentHeader, w: parts[0], p: '', m: parts[1] });
             continue;
           }
           if (delim !== ',') continue;
@@ -1221,7 +1295,7 @@
         // Format 3: word: meaning  OR  word - meaning
         let m3 = line.match(/^([^:\-]+?)\s*[:\-]\s*(.+)$/);
         if (m3) {
-          result.push({ u: currentHeader, w: m3[1].trim(), p: '', m: m3[2].trim() });
+          add({ u: currentHeader, w: m3[1].trim(), p: '', m: m3[2].trim() });
         }
       }
       return result;
