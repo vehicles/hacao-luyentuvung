@@ -83,6 +83,39 @@
     }
 
     /* Unit Filters */
+    /* Subject switcher */
+    .subject-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .subject-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid transparent;
+      background: white;
+      color: var(--primary-dark);
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(30, 58, 138, 0.12);
+      transition: all 0.2s;
+    }
+
+    .subject-chip:hover { border-color: var(--primary-light); }
+
+    .subject-chip.active {
+      background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+      color: white;
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3);
+    }
+
     .unit-bar {
       display: flex;
       flex-wrap: wrap;
@@ -500,9 +533,12 @@
   <div class="container">
     <div class="header">
       <div class="badge-gift">🎁 Há Cảo 🥟</div>
-      <h1>Luyện Nghe Từ Vựng Tiếng Anh</h1>
-      <p>Tự động đọc Anh – Việt • Hết danh sách tự lặp lại • Hỗ trợ nhập file mới</p>
+      <h1 id="appTitle">Luyện Nghe Từ Vựng Tiếng Anh</h1>
+      <p id="appSubtitle">Tự động đọc Anh – Việt • Hết danh sách tự lặp lại • Hỗ trợ nhập file mới</p>
     </div>
+
+    <!-- Subject switcher -->
+    <div class="subject-bar" id="subjectBar"></div>
 
     <div class="card">
       <!-- Unit Filter Bar -->
@@ -546,7 +582,7 @@
           <input type="range" id="rate" min="0.6" max="1.3" step="0.1" value="0.9" oninput="document.getElementById('rateVal').innerText = this.value">
         </div>
         <div class="setting-item">
-          <span>Đọc EN</span>
+          <span id="repeatLabel">Đọc EN</span>
           <select id="enRepeat">
             <option value="1">1 lần</option>
             <option value="2" selected>2 lần</option>
@@ -562,7 +598,7 @@
         <div class="setting-item">
           <label style="cursor:pointer; display:flex; align-items:center; gap:6px; width:100%;">
             <input type="checkbox" id="hideMeaningToggle" onchange="updateMeaningVisibility()">
-            <span>Ẩn nghĩa (Tự kiểm tra)</span>
+            <span id="hideMeaningLabel">Ẩn nghĩa (Tự kiểm tra)</span>
           </label>
         </div>
       </div>
@@ -571,18 +607,19 @@
     <!-- File Import Card -->
     <div class="card">
       <div class="import-box" id="dropZone">
-        <div class="import-title">📂 Nhập File Từ Vựng Mới</div>
+        <div class="import-title" id="importTitle">📂 Nhập File Từ Vựng Mới</div>
         <div class="import-desc">
           Kéo thả file vào đây hoặc bấm nút tải lên.<br>
           Nhận file: <strong>Word (.docx), Excel (.xlsx, .xls), PDF, .csv, .txt, .ods, .json</strong>.<br>
-          Mỗi dòng một từ: <code>word (n): nghĩa</code>, <code>word, n, nghĩa</code> hoặc bảng 2–3 cột (Từ | Loại từ | Nghĩa).
-          Có thể kèm dòng tiêu đề <code>UNIT ...</code>.
+          <span id="importHint">Mỗi dòng một từ: <code>word (n): nghĩa</code>, <code>word, n, nghĩa</code> hoặc bảng 2–3 cột (Từ | Loại từ | Nghĩa).
+          Có thể kèm dòng tiêu đề <code>UNIT ...</code>.</span><br>
+          File nhập được lưu riêng cho từng môn, mở lại web vẫn còn.
         </div>
         <div class="import-actions">
           <input type="file" id="fileInput" accept=".txt,.csv,.tsv,.md,.json,.xlsx,.xls,.xlsm,.ods,.docx,.pdf">
           <button class="btn-sm btn-upload" onclick="document.getElementById('fileInput').click()">📤 Chọn file tải lên</button>
           <button class="btn-sm btn-template" onclick="downloadTemplate()">📥 Tải file mẫu (.txt)</button>
-          <button class="btn-sm btn-reset" onclick="resetDefault()">↺ Về Unit 1–5 mặc định</button>
+          <button class="btn-sm btn-reset" id="btnReset" onclick="resetDefault()">↺ Về Unit 1–5 mặc định</button>
         </div>
       </div>
     </div>
@@ -591,7 +628,7 @@
     <div class="card">
       <details id="listDetails">
         <summary class="list-summary">
-          <span>📋 Xem danh sách từ đang học (<span id="listCount">0</span> từ)</span>
+          <span>📋 Xem danh sách đang học (<span id="listCount">0</span> <span id="itemNoun">từ</span>)</span>
           <span class="summary-hint">Bấm để mở / ẩn</span>
         </summary>
         <div class="vocab-list" id="vocabList" style="margin-top: 12px;"></div>
@@ -770,7 +807,87 @@
       {u: "UNIT 5: OUR CUSTOMS AND TRADITIONS", w: "sociably", p: "adv", m: "một cách hòa đồng"}
     ];
 
-    let masterVocab = [...defaultVocab];
+    /* ================================================================
+       Danh sách môn học. Muốn thêm môn mới: thêm một mục vào SUBJECTS.
+       Mỗi thẻ có dạng {u: chủ đề, w: mặt trước, p: nhãn nhỏ, m: mặt sau}
+       và có thể thêm s / ms là cách đọc mặt trước / mặt sau khi chữ
+       hiển thị có ký hiệu khó đọc (công thức, số mũ...).
+       ================================================================ */
+    const SUBJECTS = [
+      {
+        id: 'english', name: 'Tiếng Anh', icon: '🇬🇧',
+        title: 'Luyện Nghe Từ Vựng Tiếng Anh',
+        subtitle: 'Tự động đọc Anh – Việt • Hết danh sách tự lặp lại • Hỗ trợ nhập file mới',
+        frontLang: 'en-US', backLang: 'vi-VN',
+        repeatLabel: 'Đọc EN', noun: 'từ',
+        importHint: 'Mỗi dòng một từ: <code>word (n): nghĩa</code>, <code>word, n, nghĩa</code> hoặc bảng 2–3 cột (Từ | Loại từ | Nghĩa). Có thể kèm dòng tiêu đề <code>UNIT ...</code>.',
+        resetLabel: 'Về Unit 1–5 mặc định',
+        deck: defaultVocab,
+        template: [
+          'UNIT 1: FAMILY', 'family (n): gia đình', 'happy (adj): vui vẻ, hạnh phúc', 'support (v): ủng hộ, hỗ trợ', '',
+          'UNIT 2: SCHOOL', 'classroom (n): phòng học', 'homework (n): bài tập về nhà'
+        ]
+      },
+      {
+        id: 'math', name: 'Toán', icon: '📐',
+        title: 'Ôn Công Thức Toán 8',
+        subtitle: 'Đọc tên công thức rồi đọc công thức • Bật "Ẩn đáp án" để tự kiểm tra',
+        frontLang: 'vi-VN', backLang: 'vi-VN',
+        repeatLabel: 'Đọc câu hỏi', noun: 'thẻ',
+        importHint: 'Mỗi dòng một thẻ: <code>câu hỏi: đáp án</code> hoặc bảng 2–3 cột (Câu hỏi | Nhãn | Đáp án). Có thể kèm dòng tiêu đề <code>CHƯƠNG 1: ...</code> hoặc <code>BÀI 1: ...</code>.',
+        resetLabel: 'Về bộ thẻ mẫu',
+        deck: [
+          {u: 'CHỦ ĐỀ 1: HẰNG ĐẲNG THỨC ĐÁNG NHỚ', w: 'Bình phương của một tổng', m: '(a + b)² = a² + 2ab + b²', ms: 'a cộng b, tất cả bình phương, bằng a bình phương cộng 2 a b cộng b bình phương'},
+          {u: 'CHỦ ĐỀ 1: HẰNG ĐẲNG THỨC ĐÁNG NHỚ', w: 'Bình phương của một hiệu', m: '(a − b)² = a² − 2ab + b²', ms: 'a trừ b, tất cả bình phương, bằng a bình phương trừ 2 a b cộng b bình phương'},
+          {u: 'CHỦ ĐỀ 1: HẰNG ĐẲNG THỨC ĐÁNG NHỚ', w: 'Hiệu hai bình phương', m: 'a² − b² = (a − b)(a + b)', ms: 'a bình phương trừ b bình phương bằng a trừ b, nhân a cộng b'},
+          {u: 'CHỦ ĐỀ 1: HẰNG ĐẲNG THỨC ĐÁNG NHỚ', w: 'Lập phương của một tổng', m: '(a + b)³ = a³ + 3a²b + 3ab² + b³', ms: 'a cộng b, tất cả lập phương, bằng a lập phương cộng 3 a bình phương b cộng 3 a b bình phương cộng b lập phương'},
+          {u: 'CHỦ ĐỀ 1: HẰNG ĐẲNG THỨC ĐÁNG NHỚ', w: 'Lập phương của một hiệu', m: '(a − b)³ = a³ − 3a²b + 3ab² − b³', ms: 'a trừ b, tất cả lập phương, bằng a lập phương trừ 3 a bình phương b cộng 3 a b bình phương trừ b lập phương'},
+          {u: 'CHỦ ĐỀ 1: HẰNG ĐẲNG THỨC ĐÁNG NHỚ', w: 'Tổng hai lập phương', m: 'a³ + b³ = (a + b)(a² − ab + b²)', ms: 'a lập phương cộng b lập phương bằng a cộng b, nhân a bình phương trừ a b cộng b bình phương'},
+          {u: 'CHỦ ĐỀ 1: HẰNG ĐẲNG THỨC ĐÁNG NHỚ', w: 'Hiệu hai lập phương', m: 'a³ − b³ = (a − b)(a² + ab + b²)', ms: 'a lập phương trừ b lập phương bằng a trừ b, nhân a bình phương cộng a b cộng b bình phương'},
+          {u: 'CHỦ ĐỀ 2: HÌNH HỌC', w: 'Định lí Pythagore', p: 'tam giác vuông', m: 'Tam giác ABC vuông tại A thì BC² = AB² + AC²', ms: 'Tam giác A B C vuông tại A thì B C bình phương bằng A B bình phương cộng A C bình phương'},
+          {u: 'CHỦ ĐỀ 2: HÌNH HỌC', w: 'Tổng các góc của một tứ giác', m: 'Bằng 360°', ms: 'Bằng 360 độ'},
+          {u: 'CHỦ ĐỀ 2: HÌNH HỌC', w: 'Diện tích hình thang', m: 'S = (a + b) · h : 2 (a, b là hai đáy, h là chiều cao)', ms: 'Đáy lớn cộng đáy nhỏ, nhân chiều cao, rồi chia 2'}
+        ],
+        template: [
+          'CHỦ ĐỀ 1: HẰNG ĐẲNG THỨC ĐÁNG NHỚ', 'Bình phương của một tổng: (a + b)² = a² + 2ab + b²', '',
+          'CHỦ ĐỀ 2: HÌNH HỌC', 'Tổng các góc của một tứ giác: bằng 360°'
+        ]
+      },
+      {
+        id: 'science', name: 'KHTN', icon: '🔬',
+        title: 'Ôn Khoa Học Tự Nhiên 8',
+        subtitle: 'Thuật ngữ và công thức Lí, Hoá, Sinh • Bật "Ẩn đáp án" để tự kiểm tra',
+        frontLang: 'vi-VN', backLang: 'vi-VN',
+        repeatLabel: 'Đọc câu hỏi', noun: 'thẻ',
+        importHint: 'Mỗi dòng một thẻ: <code>thuật ngữ: giải thích</code> hoặc bảng 2–3 cột (Thuật ngữ | Nhãn | Giải thích). Có thể kèm dòng tiêu đề <code>CHỦ ĐỀ 1: ...</code> hoặc <code>BÀI 1: ...</code>.',
+        resetLabel: 'Về bộ thẻ mẫu',
+        deck: [
+          {u: 'CHỦ ĐỀ 1: HOÁ HỌC', w: 'Số mol theo khối lượng', p: 'công thức', m: 'n = m / M (m: khối lượng, gam; M: khối lượng mol, g/mol)', ms: 'n bằng m chia M. m là khối lượng tính bằng gam, M là khối lượng mol'},
+          {u: 'CHỦ ĐỀ 1: HOÁ HỌC', w: 'Số mol chất khí ở điều kiện chuẩn', p: 'công thức', m: 'n = V / 24,79 (V: thể tích khí, lít; ở 25 °C và 1 bar)', ms: 'n bằng V chia 24 phẩy 79. V là thể tích khí tính bằng lít, ở 25 độ C và 1 ba'},
+          {u: 'CHỦ ĐỀ 1: HOÁ HỌC', w: 'Nồng độ phần trăm', p: 'công thức', m: 'C% = m chất tan / m dung dịch × 100%', ms: 'C phần trăm bằng khối lượng chất tan chia khối lượng dung dịch, nhân 100 phần trăm'},
+          {u: 'CHỦ ĐỀ 1: HOÁ HỌC', w: 'Nồng độ mol', p: 'công thức', m: 'CM = n / V (n: số mol chất tan; V: thể tích dung dịch, lít)', ms: 'C M bằng n chia V. n là số mol chất tan, V là thể tích dung dịch tính bằng lít'},
+          {u: 'CHỦ ĐỀ 1: HOÁ HỌC', w: 'Thang pH', p: 'khái niệm', m: 'pH < 7: môi trường acid; pH = 7: trung tính; pH > 7: môi trường base', ms: 'p H nhỏ hơn 7 là môi trường a xít, bằng 7 là trung tính, lớn hơn 7 là môi trường ba dơ'},
+          {u: 'CHỦ ĐỀ 2: VẬT LÍ', w: 'Khối lượng riêng', p: 'công thức', m: 'D = m / V (kg/m³)', ms: 'D bằng m chia V, đơn vị ki lô gam trên mét khối'},
+          {u: 'CHỦ ĐỀ 2: VẬT LÍ', w: 'Áp suất', p: 'công thức', m: 'p = F / S (N/m², hay Pa)', ms: 'p bằng F chia S, đơn vị niu tơn trên mét vuông, hay pát xcan'},
+          {u: 'CHỦ ĐỀ 2: VẬT LÍ', w: 'Áp suất chất lỏng', p: 'công thức', m: 'p = d · h (d: trọng lượng riêng chất lỏng, h: độ sâu)', ms: 'p bằng d nhân h. d là trọng lượng riêng của chất lỏng, h là độ sâu'},
+          {u: 'CHỦ ĐỀ 2: VẬT LÍ', w: 'Lực đẩy Archimedes', p: 'công thức', m: 'FA = d · V (V: thể tích phần chất lỏng bị vật chiếm chỗ)', ms: 'F A bằng d nhân V. V là thể tích phần chất lỏng bị vật chiếm chỗ'},
+          {u: 'CHỦ ĐỀ 2: VẬT LÍ', w: 'Moment lực', p: 'công thức', m: 'M = F · d (d: khoảng cách từ trục quay đến giá của lực)', ms: 'M bằng F nhân d. d là khoảng cách từ trục quay đến giá của lực'}
+        ],
+        template: [
+          'CHỦ ĐỀ 1: HOÁ HỌC', 'Nồng độ mol: CM = n / V', '',
+          'CHỦ ĐỀ 2: VẬT LÍ', 'Khối lượng riêng: D = m / V'
+        ]
+      }
+    ];
+
+    const Store = {
+      get(key) { try { return JSON.parse(localStorage.getItem('hacao.' + key)); } catch { return null; } },
+      set(key, val) { try { localStorage.setItem('hacao.' + key, JSON.stringify(val)); } catch {} },
+      del(key) { try { localStorage.removeItem('hacao.' + key); } catch {} }
+    };
+
+    let subject = SUBJECTS.find(x => x.id === Store.get('subject')) || SUBJECTS[0];
+    let masterVocab = Store.get('deck.' + subject.id) || [...subject.deck];
     let playlist = [...masterVocab];
     let currentUnit = 'ALL';
     let index = 0;
@@ -792,6 +909,41 @@
       }
     }
 
+    function buildSubjectBar() {
+      const bar = document.getElementById('subjectBar');
+      bar.innerHTML = '';
+      SUBJECTS.forEach(sub => {
+        const btn = document.createElement('button');
+        btn.className = 'subject-chip' + (sub === subject ? ' active' : '');
+        btn.innerHTML = `<span>${sub.icon}</span><span>${sub.name}</span>`;
+        btn.onclick = () => selectSubject(sub.id);
+        bar.appendChild(btn);
+      });
+    }
+
+    function applySubjectUI() {
+      document.getElementById('appTitle').innerText = subject.title;
+      document.getElementById('appSubtitle').innerText = subject.subtitle;
+      document.title = `${subject.name} • Góc Học Tập`;
+      document.getElementById('repeatLabel').innerText = subject.repeatLabel;
+      document.getElementById('itemNoun').innerText = subject.noun;
+      document.getElementById('importTitle').innerText = `📂 Nhập File ${subject.name} Mới`;
+      document.getElementById('importHint').innerHTML = subject.importHint;
+      document.getElementById('btnReset').innerText = '↺ ' + subject.resetLabel;
+      document.getElementById('hideMeaningLabel').innerText = subject.id === 'english' ? 'Ẩn nghĩa (Tự kiểm tra)' : 'Ẩn đáp án (Tự kiểm tra)';
+      buildSubjectBar();
+    }
+
+    function selectSubject(id) {
+      const next = SUBJECTS.find(x => x.id === id);
+      if (!next || next === subject) return;
+      subject = next;
+      Store.set('subject', id);
+      masterVocab = Store.get('deck.' + id) || [...subject.deck];
+      applySubjectUI();
+      applyFilter('ALL');
+    }
+
     function buildUnitBar() {
       const bar = document.getElementById('unitBar');
       bar.innerHTML = '';
@@ -800,7 +952,7 @@
         const btn = document.createElement('button');
         btn.className = 'unit-chip' + (u === currentUnit ? ' active' : '');
         btn.innerText = u === 'ALL' ? `Tất cả (${masterVocab.length})` : u.split(':')[0];
-        btn.title = u === 'ALL' ? 'Tất cả các từ' : u;
+        btn.title = u === 'ALL' ? `Tất cả các ${subject.noun}` : u;
         btn.onclick = () => applyFilter(u);
         bar.appendChild(btn);
       });
@@ -875,7 +1027,7 @@
       document.getElementById('meaningDisplay').innerText = item.m;
       updateMeaningVisibility();
 
-      document.getElementById('counterText').innerText = `Từ ${index + 1} / ${playlist.length}`;
+      document.getElementById('counterText').innerText = `${subject.noun[0].toUpperCase() + subject.noun.slice(1)} ${index + 1} / ${playlist.length}`;
       document.getElementById('loopText').innerText = `Vòng lặp: ${loopCount}`;
       const pct = ((index + 1) / playlist.length) * 100;
       document.getElementById('progressFill').style.width = `${pct}%`;
@@ -916,15 +1068,15 @@
       speechSynthesis.speak(u);
     }
 
-    function speakEnglishRepeatedly(word, timesLeft, onDone) {
+    function speakFrontRepeatedly(word, timesLeft, onDone) {
       if (!isPlaying) return;
       if (timesLeft <= 0) {
         onDone();
         return;
       }
-      speakText(word, 'en-US', () => {
+      speakText(word, subject.frontLang, () => {
         timerId = setTimeout(() => {
-          speakEnglishRepeatedly(word, timesLeft - 1, onDone);
+          speakFrontRepeatedly(word, timesLeft - 1, onDone);
         }, timesLeft > 1 ? 350 : 400);
       });
     }
@@ -937,12 +1089,12 @@
       const item = playlist[index];
       const repeatEn = parseInt(document.getElementById('enRepeat').value, 10) || 1;
 
-      speakEnglishRepeatedly(item.w, repeatEn, () => {
+      speakFrontRepeatedly(item.s || item.w, repeatEn, () => {
         if (!item.m) {
           timerId = setTimeout(() => advanceWord(), 700);
           return;
         }
-        speakText(item.m, 'vi-VN', () => {
+        speakText(item.ms || item.m, subject.backLang, () => {
           timerId = setTimeout(() => advanceWord(), 850);
         });
       });
@@ -1023,11 +1175,11 @@
         if (!line) continue;
 
         // Detect Unit heading
-        if (/^(UNIT|LESSON|BÀI|CHỦ ĐỀ)\s+\d+/i.test(line) && !line.includes(': ') && !line.includes('\t')) {
+        if (/^(UNIT|LESSON|BÀI|CHỦ ĐỀ|CHƯƠNG|CHAPTER|PHẦN)\s+\d+/i.test(line) && !line.includes(': ') && !line.includes('\t')) {
           currentHeader = line;
           continue;
         }
-        if (/^(UNIT|LESSON|BÀI|CHỦ ĐỀ)\s+\d+\s*[.:-]/i.test(line) && !/\([a-z\/]+\)/i.test(line) && !line.includes('\t')) {
+        if (/^(UNIT|LESSON|BÀI|CHỦ ĐỀ|CHƯƠNG|CHAPTER|PHẦN)\s+\d+\s*[.:-]/i.test(line) && !/\([a-z\/]+\)/i.test(line) && !line.includes('\t')) {
           currentHeader = line;
           continue;
         }
@@ -1045,7 +1197,7 @@
         if (line.includes(delim)) {
           const parts = splitDelimited(line, delim);
           while (parts.length && !parts[parts.length - 1]) parts.pop();
-          if (parts.length === 1 && /^(UNIT|LESSON|BÀI|CHỦ ĐỀ)\s+\d+/i.test(parts[0])) {
+          if (parts.length === 1 && /^(UNIT|LESSON|BÀI|CHỦ ĐỀ|CHƯƠNG|CHAPTER|PHẦN)\s+\d+/i.test(parts[0])) {
             currentHeader = parts[0];
             continue;
           }
@@ -1114,7 +1266,7 @@
         return wb.SheetNames.map(name => {
           const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, blankrows: false, defval: '' });
           const text = rowsToText(rows);
-          const hasHeader = /^(UNIT|BÀI|CHỦ ĐỀ)\s+\d+/im.test(text);
+          const hasHeader = /^(UNIT|BÀI|CHỦ ĐỀ|CHƯƠNG|PHẦN)\s+\d+/im.test(text);
           return (wb.SheetNames.length > 1 && !hasHeader ? `UNIT ${wb.SheetNames.indexOf(name) + 1}. ${name}\n` : '') + text;
         }).join('\n');
       }
@@ -1218,10 +1370,11 @@
           return;
         }
         masterVocab = parsed;
+        Store.set('deck.' + subject.id, parsed);
         currentUnit = 'ALL';
         isPlaying = true;
         applyFilter('ALL');
-        showToast(`✅ Đã tải thành công ${parsed.length} từ vựng từ file!`);
+        showToast(`✅ Đã tải thành công ${parsed.length} ${subject.noun} ${subject.name} từ file!`);
       } catch (err) {
         console.error(err);
         showToast('⚠️ ' + (err.message || 'Không đọc được file này.'));
@@ -1246,33 +1399,26 @@
     });
 
     function downloadTemplate() {
-      const sample = [
-        "UNIT 1: FAMILY",
-        "family (n): gia đình",
-        "happy (adj): vui vẻ, hạnh phúc",
-        "support (v): ủng hộ, hỗ trợ",
-        "",
-        "UNIT 2: SCHOOL",
-        "classroom (n): phòng học",
-        "homework (n): bài tập về nhà"
-      ].join("\n");
+      const sample = subject.template.join("\n");
       const blob = new Blob([sample], { type: "text/plain;charset=utf-8" });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = "mau-tu-vung-ha-cao.txt";
+      a.download = `mau-${subject.id}-ha-cao.txt`;
       a.click();
     }
 
     function resetDefault() {
-      masterVocab = [...defaultVocab];
+      masterVocab = [...subject.deck];
+      Store.del('deck.' + subject.id);
       currentUnit = 'ALL';
       isPlaying = true;
       applyFilter('ALL');
-      showToast('↺ Đã quay về danh sách Unit 1–5 mặc định!');
+      showToast(`↺ ${subject.name}: đã quay về bộ mặc định!`);
     }
 
     // Init
     window.addEventListener('DOMContentLoaded', () => {
+      applySubjectUI();
       applyFilter('ALL');
     });
 
