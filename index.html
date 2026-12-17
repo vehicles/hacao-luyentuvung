@@ -6,12 +6,13 @@
   <title>Góc Học Tập</title>
   <style>
     :root {
-      --primary: #4f46e5;
-      --primary-light: #818cf8;
-      --secondary: #ec4899;
-      --accent: #f59e0b;
-      --success: #10b981;
-      --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #fce7f3 50%, #fef3c7 100%);
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #60a5fa;
+      --secondary: #0f766e;
+      --accent: #f97316;
+      --success: #059669;
+      --bg-grad: linear-gradient(135deg, #dbeafe 0%, #e2e8f0 50%, #ccfbf1 100%);
       --card-bg: rgba(255, 255, 255, 0.94);
       --text-main: #1e293b;
       --text-muted: #64748b;
@@ -47,19 +48,19 @@
       align-items: center;
       gap: 6px;
       background: white;
-      color: var(--secondary);
+      color: var(--primary-dark);
       font-weight: 700;
       font-size: 13px;
       padding: 6px 14px;
       border-radius: 999px;
-      box-shadow: 0 2px 10px rgba(236, 72, 153, 0.15);
+      box-shadow: 0 2px 10px rgba(30, 58, 138, 0.15);
       margin-bottom: 10px;
     }
 
     .header h1 {
       font-size: 28px;
       font-weight: 800;
-      background: linear-gradient(90deg, #4f46e5, #ec4899);
+      background: linear-gradient(90deg, #1e3a8a, #0891b2);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 4px;
@@ -76,7 +77,7 @@
       backdrop-filter: blur(12px);
       border-radius: 24px;
       padding: 24px;
-      box-shadow: 0 12px 32px rgba(79, 70, 229, 0.12);
+      box-shadow: 0 12px 32px rgba(30, 58, 138, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.8);
       margin-bottom: 18px;
     }
@@ -111,7 +112,7 @@
       background: var(--primary);
       border-color: var(--primary);
       color: white;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
     }
 
     /* Progress */
@@ -139,15 +140,15 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #4f46e5, #ec4899, #f59e0b);
+      background: linear-gradient(90deg, #1e3a8a, #2563eb, #0d9488);
       border-radius: 999px;
       transition: width 0.35s ease;
     }
 
     /* Flashcard Display */
     .stage {
-      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
-      border: 2px solid #e0e7ff;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2px solid #dbeafe;
       border-radius: 20px;
       padding: 30px 20px;
       text-align: center;
@@ -158,13 +159,13 @@
 
     .stage.speaking {
       border-color: var(--primary-light);
-      box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.18);
+      box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.22);
     }
 
     .unit-label {
       display: inline-block;
-      background: #e0e7ff;
-      color: var(--primary);
+      background: #dbeafe;
+      color: var(--primary-dark);
       font-size: 12px;
       font-weight: 700;
       padding: 4px 12px;
@@ -177,7 +178,7 @@
     .word-display {
       font-size: 42px;
       font-weight: 800;
-      color: #312e81;
+      color: #1e3a8a;
       line-height: 1.15;
       margin-bottom: 8px;
       word-break: break-word;
@@ -185,8 +186,8 @@
 
     .pos-badge {
       display: inline-block;
-      background: #fce7f3;
-      color: #be185d;
+      background: #ccfbf1;
+      color: #0f766e;
       font-size: 15px;
       font-weight: 700;
       font-style: italic;
@@ -275,19 +276,19 @@
     .btn-play {
       padding: 13px 32px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: white;
       font-size: 17px;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.35);
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
 
     .btn-play.paused {
-      background: linear-gradient(135deg, #10b981, #059669);
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.3);
     }
 
     /* Settings Grid */
@@ -339,7 +340,7 @@
 
     .import-box.dragover {
       border-color: var(--primary);
-      background: #eef2ff;
+      background: #eff6ff;
     }
 
     .import-title {
@@ -379,8 +380,8 @@
     }
 
     .btn-template {
-      background: #fef3c7;
-      color: #b45309;
+      background: #ffedd5;
+      color: #c2410c;
     }
 
     .btn-reset {
@@ -407,7 +408,7 @@
     .summary-hint {
       font-size: 12px;
       color: var(--primary);
-      background: #eef2ff;
+      background: #eff6ff;
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 600;
@@ -446,11 +447,11 @@
     }
 
     .vocab-item:hover {
-      background: #eef2ff;
+      background: #eff6ff;
     }
 
     .vocab-item.active {
-      background: #e0e7ff;
+      background: #dbeafe;
       border-color: var(--primary);
       font-weight: 700;
     }
@@ -462,8 +463,8 @@
       flex-wrap: wrap;
     }
 
-    .vocab-word { color: #312e81; font-weight: 700; }
-    .vocab-pos { color: #be185d; font-size: 12px; font-style: italic; }
+    .vocab-word { color: #1e3a8a; font-weight: 700; }
+    .vocab-pos { color: #0f766e; font-size: 12px; font-style: italic; }
     .vocab-meaning { color: #475569; text-align: right; font-size: 13px; }
 
     .toast {
@@ -547,8 +548,8 @@
         <div class="setting-item">
           <span>Đọc EN</span>
           <select id="enRepeat">
-            <option value="1" selected>1 lần</option>
-            <option value="2">2 lần</option>
+            <option value="1">1 lần</option>
+            <option value="2" selected>2 lần</option>
             <option value="3">3 lần</option>
           </select>
         </div>
@@ -570,13 +571,15 @@
     <!-- File Import Card -->
     <div class="card">
       <div class="import-box" id="dropZone">
-        <div class="import-title">📂 Nhập File Từ Vựng Mới (.txt hoặc .csv)</div>
+        <div class="import-title">📂 Nhập File Từ Vựng Mới</div>
         <div class="import-desc">
           Kéo thả file vào đây hoặc bấm nút tải lên.<br>
-          Định dạng hỗ trợ: <code>word (n): nghĩa</code> hoặc <code>word, n, nghĩa</code> (có thể kèm dòng tiêu đề <code>UNIT ...</code>).
+          Nhận file: <strong>Word (.docx), Excel (.xlsx, .xls), PDF, .csv, .txt, .ods, .json</strong>.<br>
+          Mỗi dòng một từ: <code>word (n): nghĩa</code>, <code>word, n, nghĩa</code> hoặc bảng 2–3 cột (Từ | Loại từ | Nghĩa).
+          Có thể kèm dòng tiêu đề <code>UNIT ...</code>.
         </div>
         <div class="import-actions">
-          <input type="file" id="fileInput" accept=".txt,.csv">
+          <input type="file" id="fileInput" accept=".txt,.csv,.tsv,.md,.json,.xlsx,.xls,.xlsm,.ods,.docx,.pdf">
           <button class="btn-sm btn-upload" onclick="document.getElementById('fileInput').click()">📤 Chọn file tải lên</button>
           <button class="btn-sm btn-template" onclick="downloadTemplate()">📥 Tải file mẫu (.txt)</button>
           <button class="btn-sm btn-reset" onclick="resetDefault()">↺ Về Unit 1–5 mặc định</button>
@@ -990,22 +993,41 @@
       playCurrent();
     }
 
-    // Parse imported TXT / CSV file
+    // Tách một dòng CSV/TSV, hỗ trợ ô trong ngoặc kép "a, b"
+    function splitDelimited(line, delim) {
+      const out = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (inQ) {
+          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') inQ = false;
+          else cur += ch;
+        } else if (ch === '"' && !cur.trim()) { inQ = true; cur = ''; }
+        else if (ch === delim) { out.push(cur.trim()); cur = ''; }
+        else cur += ch;
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    // Parse văn bản đã trích từ file (mọi định dạng đều quy về dạng dòng)
     function parseVocabText(text) {
       const lines = text.split(/\r?\n/);
       let currentHeader = "DANH SÁCH MỚI";
       const result = [];
 
       for (let raw of lines) {
-        const line = raw.trim();
+        // Bỏ số thứ tự / gạch đầu dòng: "1. ", "2) ", "- ", "• "
+        const line = raw.trim().replace(/^(\d+[.)]|[-•*–])\s+/, '');
         if (!line) continue;
 
         // Detect Unit heading
-        if (/^(UNIT|BÀI|CHỦ ĐỀ)\s+\d+/i.test(line) && !line.includes(': ')) {
+        if (/^(UNIT|LESSON|BÀI|CHỦ ĐỀ)\s+\d+/i.test(line) && !line.includes(': ') && !line.includes('\t')) {
           currentHeader = line;
           continue;
         }
-        if (/^UNIT\s+\d+\s*[.:-]/i.test(line) && !/\([a-z\/]+\)/i.test(line)) {
+        if (/^(UNIT|LESSON|BÀI|CHỦ ĐỀ)\s+\d+\s*[.:-]/i.test(line) && !/\([a-z\/]+\)/i.test(line) && !line.includes('\t')) {
           currentHeader = line;
           continue;
         }
@@ -1017,16 +1039,31 @@
           continue;
         }
 
-        // Format 2: CSV word, pos, meaning or word, meaning
-        if (line.includes(',')) {
-          const parts = line.split(',').map(s => s.trim().replace(/^"|"$/g, ''));
-          if (parts.length >= 3 && !/^(word|từ)$/i.test(parts[0])) {
-            result.push({ u: currentHeader, w: parts[0], p: parts[1], m: parts.slice(2).join(', ') });
+        // Format 2: bảng / CSV: word, pos, meaning hoặc word, meaning
+        // (phân tách bằng Tab, dấu ; hoặc dấu ,)
+        const delim = line.includes('\t') ? '\t' : (line.includes(';') && !line.includes(',') ? ';' : ',');
+        if (line.includes(delim)) {
+          const parts = splitDelimited(line, delim);
+          while (parts.length && !parts[parts.length - 1]) parts.pop();
+          if (parts.length === 1 && /^(UNIT|LESSON|BÀI|CHỦ ĐỀ)\s+\d+/i.test(parts[0])) {
+            currentHeader = parts[0];
             continue;
-          } else if (parts.length === 2 && !/^(word|từ)$/i.test(parts[0])) {
+          }
+          // Bỏ cột số thứ tự và dòng tiêu đề bảng
+          if (/^(stt|tt|no\.?|#)$/i.test(parts[0])) continue;
+          if (parts.length >= 3 && /^\d+$/.test(parts[0])) parts.shift();
+          if (/^(word|từ|từ vựng|vocabulary)$/i.test(parts[0])) continue;
+          // Ô đầu có dạng "word (n)" thì tách loại từ ra
+          const wp = parts[0].match(/^(.+?)\s*\(([a-z\/.]+)\)$/i);
+          if (wp && parts.length === 2) parts.splice(0, 1, wp[1], wp[2]);
+          if (parts.length >= 3 && !/^(word|từ|từ vựng)$/i.test(parts[0])) {
+            result.push({ u: currentHeader, w: parts[0], p: parts[1], m: delim === ',' ? parts.slice(2).join(', ') : parts[2] });
+            continue;
+          } else if (parts.length === 2 && !/^(word|từ|từ vựng)$/i.test(parts[0])) {
             result.push({ u: currentHeader, w: parts[0], p: '', m: parts[1] });
             continue;
           }
+          if (delim !== ',') continue;
         }
 
         // Format 3: word: meaning  OR  word - meaning
@@ -1038,11 +1075,144 @@
       return result;
     }
 
-    function handleFile(file) {
+    /* ================================================================
+       FileImport: đọc nhiều định dạng file và trả về văn bản theo dòng.
+       Bảng (Excel, bảng trong Word, CSV) được chuyển thành các dòng
+       có ô ngăn cách bằng Tab. Khối này độc lập với môn học, có thể
+       chép sang ứng dụng khác để dùng lại.
+       ================================================================ */
+    const FileImport = (() => {
+      const CDN = {
+        xlsx: 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+        mammoth: 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',
+        pdf: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+        pdfWorker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+      };
+      const loaded = {};
+      function loadScript(src) {
+        if (!loaded[src]) {
+          loaded[src] = new Promise((resolve, reject) => {
+            const el = document.createElement('script');
+            el.src = src;
+            el.onload = resolve;
+            el.onerror = () => { delete loaded[src]; reject(new Error('Không tải được thư viện đọc file. Kiểm tra kết nối mạng.')); };
+            document.head.appendChild(el);
+          });
+        }
+        return loaded[src];
+      }
+
+      const ext = (name) => (name.split('.').pop() || '').toLowerCase();
+      const rowsToText = (rows) => rows
+        .map(r => r.map(c => String(c ?? '').replace(/[\t\r\n]+/g, ' ').trim()).join('\t'))
+        .join('\n');
+
+      async function readSpreadsheet(file) {
+        await loadScript(CDN.xlsx);
+        const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+        // Mỗi sheet có thể là một Unit: nếu sheet không có dòng UNIT thì dùng tên sheet làm tiêu đề
+        return wb.SheetNames.map(name => {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, blankrows: false, defval: '' });
+          const text = rowsToText(rows);
+          const hasHeader = /^(UNIT|BÀI|CHỦ ĐỀ)\s+\d+/im.test(text);
+          return (wb.SheetNames.length > 1 && !hasHeader ? `UNIT ${wb.SheetNames.indexOf(name) + 1}. ${name}\n` : '') + text;
+        }).join('\n');
+      }
+
+      async function readDocx(file) {
+        await loadScript(CDN.mammoth);
+        const { value: html } = await mammoth.convertToHtml({ arrayBuffer: await file.arrayBuffer() });
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const lines = [];
+        const walk = (node) => {
+          for (const el of node.children) {
+            if (el.tagName === 'TABLE') {
+              const rows = [...el.querySelectorAll('tr')].map(tr => [...tr.children].map(td => td.textContent));
+              lines.push(rowsToText(rows));
+            } else if (/^(P|H\d|LI)$/.test(el.tagName)) {
+              lines.push(el.textContent);
+            } else {
+              walk(el);
+            }
+          }
+        };
+        walk(doc.body);
+        return lines.join('\n');
+      }
+
+      async function readPdf(file) {
+        await loadScript(CDN.pdf);
+        const lib = window.pdfjsLib;
+        lib.GlobalWorkerOptions.workerSrc = CDN.pdfWorker;
+        const pdf = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+        const lines = [];
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const content = await (await pdf.getPage(i)).getTextContent();
+          // Gom các mẩu chữ theo toạ độ dọc để dựng lại từng dòng
+          const rows = [];
+          for (const it of content.items) {
+            if (!it.str || !it.str.trim()) continue;
+            const y = it.transform[5], x = it.transform[4];
+            let row = rows.find(r => Math.abs(r.y - y) < 3);
+            if (!row) rows.push(row = { y, parts: [] });
+            row.parts.push({ x, w: it.width || 0, s: it.str });
+          }
+          rows.sort((a, b) => b.y - a.y);
+          for (const r of rows) {
+            r.parts.sort((a, b) => a.x - b.x);
+            let line = '', end = null;
+            for (const p of r.parts) {
+              if (end !== null) line += (p.x - end > 15) ? '\t' : (p.x - end > 1 ? ' ' : '');
+              line += p.s;
+              end = p.x + p.w;
+            }
+            lines.push(line.trim());
+          }
+        }
+        return lines.join('\n');
+      }
+
+      async function readJson(file) {
+        const data = JSON.parse(await file.text());
+        const arr = Array.isArray(data) ? data : Object.values(data).flat();
+        return arr.map(x => {
+          if (Array.isArray(x)) return rowsToText([x]);
+          if (typeof x === 'string') return x;
+          const w = x.w ?? x.word ?? x.tu ?? '', p = x.p ?? x.pos ?? x.type ?? '', m = x.m ?? x.meaning ?? x.nghia ?? '';
+          const u = x.u ?? x.unit;
+          return (u ? `${u}\n` : '') + rowsToText([[w, p, m]]);
+        }).join('\n');
+      }
+
+      async function readText(file) {
+        const buf = await file.arrayBuffer();
+        try {
+          return new TextDecoder('utf-8', { fatal: true }).decode(buf);
+        } catch {
+          // File lưu bằng Notepad / Excel cũ trên Windows
+          return new TextDecoder('windows-1258').decode(buf);
+        }
+      }
+
+      async function toText(file) {
+        switch (ext(file.name)) {
+          case 'xlsx': case 'xls': case 'xlsm': case 'ods': return readSpreadsheet(file);
+          case 'docx': return readDocx(file);
+          case 'pdf': return readPdf(file);
+          case 'json': return readJson(file);
+          case 'doc': throw new Error('File .doc (Word cũ) chưa hỗ trợ. Hãy mở bằng Word và "Lưu thành" .docx.');
+          default: return readText(file);
+        }
+      }
+
+      return { toText };
+    })();
+
+    async function handleFile(file) {
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const parsed = parseVocabText(e.target.result);
+      showToast(`⏳ Đang đọc file ${file.name}...`);
+      try {
+        const parsed = parseVocabText(await FileImport.toText(file));
         if (parsed.length === 0) {
           showToast('⚠️ Không tìm thấy từ vựng hợp lệ trong file.');
           return;
@@ -1052,8 +1222,10 @@
         isPlaying = true;
         applyFilter('ALL');
         showToast(`✅ Đã tải thành công ${parsed.length} từ vựng từ file!`);
-      };
-      reader.readAsText(file, 'UTF-8');
+      } catch (err) {
+        console.error(err);
+        showToast('⚠️ ' + (err.message || 'Không đọc được file này.'));
+      }
     }
 
     document.getElementById('fileInput').addEventListener('change', (e) => {
